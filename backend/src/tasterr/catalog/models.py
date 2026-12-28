@@ -16,6 +16,7 @@ MAX_TMDB_ID = 2_147_483_647
 
 
 class MediaSummary(BaseModel):
+    adult: bool = Field(default_factory=bool, exclude_if=lambda value: not value)
     id: int
     media_type: MediaType
     title: str

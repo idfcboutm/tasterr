@@ -869,6 +869,8 @@ export interface components {
              * @enum {string}
              */
             status: "available" | "partial" | "processing" | "pending" | "not_requested" | "unknown";
+            /** Blocklisted */
+            blocklisted?: boolean;
             /** Known */
             known: boolean;
             /**
@@ -1060,6 +1062,8 @@ export interface components {
         };
         /** MediaDetail */
         MediaDetail: {
+            /** Adult */
+            adult?: boolean;
             /** Id */
             id: number;
             /**
@@ -1134,6 +1138,8 @@ export interface components {
         };
         /** MediaSummary */
         MediaSummary: {
+            /** Adult */
+            adult?: boolean;
             /** Id */
             id: number;
             /**
@@ -2365,7 +2371,9 @@ export interface operations {
     };
     get_regions_api_v1_regions_get: {
         parameters: {
-            query?: never;
+            query?: {
+                catalog_language?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2381,11 +2389,22 @@ export interface operations {
                     "application/json": components["schemas"]["RegionsResponse"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     get_languages_api_v1_languages_get: {
         parameters: {
-            query?: never;
+            query?: {
+                catalog_language?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2401,12 +2420,22 @@ export interface operations {
                     "application/json": components["schemas"]["LanguagesResponse"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     get_services_api_v1_services_get: {
         parameters: {
             query: {
                 region: string;
+                catalog_language?: string | null;
             };
             header?: never;
             path?: never;
@@ -2469,7 +2498,9 @@ export interface operations {
     };
     get_home_api_v1_home_get: {
         parameters: {
-            query?: never;
+            query?: {
+                catalog_language?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2485,12 +2516,22 @@ export interface operations {
                     "application/json": components["schemas"]["HomeFeed"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     get_rails_api_v1_rails_get: {
         parameters: {
             query?: {
                 cursor?: number;
+                catalog_language?: string | null;
             };
             header?: never;
             path?: never;
@@ -2520,7 +2561,9 @@ export interface operations {
     };
     get_title_api_v1_title__media_type___tmdb_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                catalog_language?: string | null;
+            };
             header?: never;
             path: {
                 media_type: "movie" | "tv";
@@ -2554,6 +2597,7 @@ export interface operations {
         parameters: {
             query?: {
                 q?: string;
+                catalog_language?: string | null;
             };
             header?: never;
             path?: never;

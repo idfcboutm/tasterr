@@ -11,7 +11,7 @@ from collections.abc import Iterable
 from typing import Literal
 from urllib.parse import parse_qsl, quote, urlsplit
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from tasterr.cache import Cache, CacheOpts
 from tasterr.clients.errors import UpstreamUnavailable
@@ -54,6 +54,7 @@ class Availability(BaseModel):
     distinguishing "Seerr says not-in-library" from "we couldn't reach Seerr"."""
 
     status: AvailabilityStatus
+    blocklisted: bool = Field(default_factory=bool, exclude_if=lambda value: not value)
     known: bool
     regular_status: AvailabilityStatus = "not_requested"
     four_k_status: AvailabilityStatus = "not_requested"
@@ -98,6 +99,7 @@ def to_availability(media_info: SeerrMediaInfo | None) -> Availability:
     playback = PlaybackLinks(regular=regular, four_k=four_k) if regular or four_k else None
     return availability.model_copy(
         update={
+            "blocklisted": 6 in (media_info.status, media_info.status_4k),
             "regular_status": _CODE_TO_STATUS.get(media_info.status, "not_requested"),
             "four_k_status": _CODE_TO_STATUS.get(media_info.status_4k, "not_requested"),
             "playback": playback,

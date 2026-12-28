@@ -329,3 +329,8 @@ async def test_request_cache_invalidation_prevents_stale_missing_variant() -> No
     after = await cache.cached(key, avail.AVAIL_OPTS, loader)
     assert after.four_k_status == "pending"
     assert calls == 2
+
+
+def test_blocklist_flag_is_additive() -> None:
+    assert to_availability(SeerrMediaInfo(status=6)).blocklisted
+    assert "blocklisted" not in NOT_REQUESTED.model_dump()

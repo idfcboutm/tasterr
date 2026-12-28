@@ -70,6 +70,7 @@ def to_summary(raw: TmdbMediaResult, fallback: MediaType | None) -> MediaSummary
         return None
     title = raw.title or raw.name or raw.original_title or raw.original_name or "Untitled"
     return MediaSummary(
+        adult=raw.adult,
         id=raw.id,
         media_type=media_type,
         title=title,
@@ -219,6 +220,7 @@ def to_detail(raw: TmdbDetail, media: MediaType, region: str, language: str = "e
     recommendations = raw.recommendations.results if raw.recommendations else []
     similar = raw.similar.results if raw.similar else []
     return MediaDetail(
+        adult=raw.adult,
         id=raw.id,
         media_type=media,
         title=title,
