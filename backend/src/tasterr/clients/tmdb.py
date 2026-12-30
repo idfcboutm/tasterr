@@ -50,6 +50,7 @@ class CatalogNotConfigured(Exception):
 
 
 class TmdbMediaResult(BaseModel):
+    adult: bool = False
     model_config = ConfigDict(extra="ignore")
 
     id: int
@@ -323,6 +324,7 @@ class TmdbCreator(BaseModel):
 
 
 class TmdbDetail(BaseModel):
+    adult: bool = False
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
 
     id: int

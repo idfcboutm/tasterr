@@ -16,6 +16,7 @@ from tasterr.auth.deps import AuthedSession, get_db, require_session
 from tasterr.catalog.service import CatalogService
 from tasterr.clients.tmdb import TmdbClient
 from tasterr.recommend import store
+from tasterr.runtime_settings import LanguageCode
 from tasterr.settings import Settings, get_settings
 
 
@@ -26,6 +27,7 @@ async def get_catalog(
     runtime: RuntimeSettingsDep,
     availability: AvailabilityDep,
     db: Annotated[AsyncSession, Depends(get_db)],
+    catalog_language: LanguageCode | None = None,
 ) -> CatalogService:
     # Session is required *before* the config check, so an unauthenticated
     # caller gets 401 (default-deny), never a 503 that leaks configuration state.
@@ -40,7 +42,7 @@ async def get_catalog(
         client,
         runtime.region,
         runtime.service_ids,
-        language=runtime.language,
+        language=catalog_language or runtime.language,
         availability=availability,
         hide_library_items=runtime.hide_library_items,
         excluded_service_ids=runtime.excluded_service_ids,

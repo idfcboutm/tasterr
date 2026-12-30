@@ -448,6 +448,7 @@ def _kind(signal: Signal) -> str:
 
 def _to_summary(detail: MediaSummary) -> MediaSummary:
     return MediaSummary(
+        adult=detail.adult,
         id=detail.id,
         media_type=detail.media_type,
         title=detail.title,
